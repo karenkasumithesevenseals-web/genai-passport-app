@@ -294,7 +294,7 @@ function renderHome() {
     '<p class="foot" style="margin:8px 0 0">' + waitingNote + '</p></section>' +
     '<div class="buttons"><button type="button" class="btn primary" data-action="start-random">全章からランダムに出題<br><span style="font-size:14px;font-weight:400">' + readyNote + '</span></button>' + reviewHtml + "</div>" +
     '<div class="notice">成績は、この端末の中に保存しています。ブラウザの履歴を消すと、成績も消えます（同期は準備中）。</div>' +
-    '<p class="foot">この問題は独自に作ったもので、公式の問題ではありません。</p></div>';
+    '<p class="foot">この問題は独自に作ったもので、公式の問題ではありません。<br>問題と解説の無断転載・再配布はご遠慮ください。</p></div>';
 }
 
 /**

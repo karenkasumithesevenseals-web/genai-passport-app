@@ -10,7 +10,7 @@
  *   （古い保存分が消えて、新しいファイルが iPhone などに届く）。
  * このファイルは index.html から登録される。
  */
-const CACHE_NAME = "genai-passport-cache-v1";
+const CACHE_NAME = "genai-passport-cache-v2";
 
 // 同じ住所（github.io）に別のアプリもあるので、消すのは自分の名前で始まる保存分だけ
 const CACHE_PREFIX = "genai-passport-cache-";
