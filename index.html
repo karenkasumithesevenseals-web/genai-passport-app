@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  index.html — 生成AIパスポート 模擬問題アプリの「入れ物」
+
+  このファイルの役割:
+    画面の骨組みだけを持ちます。中身（ホーム・問題・成績）は script.js が、
+    #main の中に書き込みます。見た目は style.css、計算は logic.js、問題は data/ の中です。
+
+  読み込む順番（この順番が大事）:
+    問題データ → 計算（logic.js）→ 画面（script.js）
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生成AIパスポート 模擬問題</title>
+<!-- ホーム画面に追加するための設定（アプリの名前・アイコン・色） -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4046a8">
+<meta name="apple-mobile-web-app-title" content="生成AI">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout" id="layout">
+  <nav class="nav" id="nav" aria-label="メニュー">
+    <div class="nav-title">生成AIパスポート<br>模擬問題</div>
+    <button type="button" class="nav-btn" data-action="go-home" data-nav="home">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>ホーム</span>
+    </button>
+    <button type="button" class="nav-btn" data-action="go-stats" data-nav="stats">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+      <span>成績</span>
+    </button>
+    <p class="nav-note">この問題は独自に作ったもので、公式の問題ではありません。</p>
+  </nav>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<script src="data/questions-ch1.js"></script>
+<script src="data/questions-ch2.js"></script>
+<script src="data/questions-ch3.js"></script>
+<script src="data/questions-ch4.js"></script>
+<script src="data/questions-ch5.js"></script>
+<script src="logic.js"></script>
+<script src="script.js"></script>
+<script>
+  // 電波がなくても開ける仕組み（sw.js）を登録する。ファイルを直接開いたとき（file://）は使えないので何もしない
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
